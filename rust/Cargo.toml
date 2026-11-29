@@ -1,0 +1,15 @@
+[package]
+name = "avm-build-attestation-dashboard"
+version = "0.1.0"
+edition = "2024"
+[lib]
+crate-type = ["rlib", "cdylib"]
+[dependencies]
+attestation-protocol = { path = "../protocol" }
+avm-shellnet-explorer = { git = "https://github.com/h2so4nackl-code/avm-shellnet-explorer", rev = "e8abb551ce6668012c314bbb7932ed122ffc3da9" }
+ed25519-dalek = "2"
+base64 = "0.22"
+hex = "0.4"
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

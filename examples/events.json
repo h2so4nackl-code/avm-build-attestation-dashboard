@@ -1,0 +1,31 @@
+[
+  {
+    "chain_order": "76b0b925200670000000000000000000000000000000000000000000000000000000000000000000044b48800",
+    "time": 1795920466,
+    "kind": "EXTERNAL",
+    "event_name": "attestation.registered",
+    "event_class": "13573037812366005002",
+    "src_dapp_id": "0198989ed35cfe90753aafcb8fddc552d14e4aafce672bb6f2c546c473fba407",
+    "src_account": "0198989ed35cfe90753aafcb8fddc552d14e4aafce672bb6f2c546c473fba407",
+    "topics": [
+      "dfc689234e50358bd337a70ee7183007725bfe68ad7633ee01a0db9f5150bc09"
+    ],
+    "fields": [
+      {
+        "name": "id",
+        "type": "data",
+        "value": "dfc689234e50358bd337a70ee7183007725bfe68ad7633ee01a0db9f5150bc09"
+      },
+      {
+        "name": "payload",
+        "type": "data",
+        "value": "61766d2d6275696c642d6174746573746174696f6e2f763100246832736f346e61636b6c2d636f64652f61766d2d737562736372697074696f6e2d687562cb4ce5af455e878e77e15c87d63f5c421c454dd42561766d2d6465762d3236363261333265376339312d73646b2d393365333465313665343439012df8b1baf70da64dfb3aae18fc8ba39e072e0c539d6121b88661086b98dfe0b5"
+      },
+      {
+        "name": "signature",
+        "type": "data",
+        "value": "4ef44650353523b89fc54ec1a8e087cfcf1daf2ff7bf1a03e16eb9fe0ce9c05a9d213d5762559e4a605c68c19d9979aaa5c73962257d43fbff1fc2d00a925004"
+      }
+    ]
+  }
+]
