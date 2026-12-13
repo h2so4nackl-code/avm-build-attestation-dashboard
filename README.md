@@ -1,6 +1,6 @@
 # AVM Build Attestation Dashboard
 
-A Romanian-language dashboard with a Rust / WebAssembly verification engine for AVM build attestations. Version 0.1.0 supports the `avm-build-attestation/v1` canonical claim and the Build Attestations registry deployed with AVM SDK 0.6.7.
+A Romanian-language dashboard with a Rust / WebAssembly verification engine for AVM build attestations. Version 1.21.0 supports the `avm-build-attestation/v1` canonical claim and the Build Attestations registry deployed with AVM SDK 0.6.7.
 
 ## What it checks
 
@@ -23,6 +23,28 @@ To check another attestation, select its JSON envelope, select the original repo
 The advanced registry section accepts a full `dapp_id:account_id` address and expected BLAKE3 code hash. Defaults are the public registry and pinned code used by the bundled example. Click **Compară cu Shellnet live** to retrieve current reader evidence. Changing an input clears the previous verification display. Export JSON downloads the current result, source label and export timestamp.
 
 Selected report/envelope files are read into browser memory and verified in Rust WASM. They are not uploaded to the hosting server. The live proxy receives the public registry address and reads only `https://shellnet.ackinacki.org`. The app has no signing, transaction submission, wallet-key collection or database storage.
+
+## Replay a portable evidence bundle
+
+**Exportă JSON** still exports a verification summary. To reproduce a check
+on a different machine or browser, opt in to including the original report,
+then use **Exportă pachetul de dovezi**. This separate bounded JSON bundle
+contains the exact original report bytes (base64), the signed envelope, and
+any account and event snapshots used for the last check. It includes no
+independently trusted key or precomputed verdict. The signed envelope still
+necessarily includes its signer public key. The bundle exposes the full
+report contents to anyone who can read the file; its export is opt-in.
+
+Upload the resulting file under **Pachet de dovezi salvat**, re-enter the
+trusted public key from a source separate from the bundle, and verify. When
+registry evidence is included, the candidate address and code hash must
+match the independently configured expected registry fields. These fields
+are not populated from the import. The default expected registry pins are
+for the published example; set your own trusted values separately for
+another registry. The replay makes no registry request and the interface
+labels it as saved evidence, not live readback. A passing replay validates
+the supplied evidence against those values, not its freshness, provenance,
+attestation truth, or network finality.
 
 ## Local build
 

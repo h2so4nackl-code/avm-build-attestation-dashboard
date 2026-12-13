@@ -4,6 +4,9 @@
 <div class="workspace"><section class="panel inputs"><div class="section-head"><h2>Dovezile tale</h2><span class="tag">NUMAI CITIRE</span></div>
 <p class="muted">Încearcă exemplul public sau încarcă atestarea și raportul original. Nu introduce chei private.</p>
 <button id="demo" class="secondary" type="button">Încarcă exemplul public</button>
+<label for="bundle">Pachet de dovezi salvat <span class="muted">maximum 4 MiB</span></label>
+<input id="bundle" type="file" accept=".json,application/json">
+<p class="hint">Cheia de încredere și valorile așteptate pentru registru se aleg separat, nu din pachet.</p>
 <label for="envelope">Atestare JSON</label><input id="envelope" type="file" accept=".json,application/json">
 <label for="report">Raportul original <span class="muted">maximum 1 MiB</span></label><input id="report" type="file">
 <label for="trusted">Cheie publică de încredere</label><input id="trusted" type="text" spellcheck="false" autocomplete="off" placeholder="64 caractere hexazecimale">
@@ -14,5 +17,8 @@
 <section class="results" aria-label="Rezultatul verificării"><div id="summary" class="panel summary"><span class="eyebrow">REZULTAT</span><h2 id="verdict">Nicio verificare efectuată</h2><p id="context">Încarcă exemplul public pentru o verificare completă a dovezilor salvate.</p></div>
 <div class="checks"><article class="panel check"><span class="label">Semnătură și încredere</span><strong id="signature">În așteptare</strong><span id="signature-detail" class="muted">Ed25519 pe SHA-256 al payload-ului</span></article><article class="panel check"><span class="label">Raport original</span><strong id="report-result">În așteptare</strong><span class="muted">SHA-256 al octeților încărcați</span></article><article class="panel check"><span class="label">Registru Shellnet</span><strong id="registry-result">Neverificat</strong><span id="registry-detail" class="muted">Cod, semnatar, stare și eveniment</span></article></div>
 <section id="claim-panel" class="panel" hidden><h2>Ce declară atestarea</h2><dl id="claim"></dl><p class="hint">Rezultatul build-ului este o declarație semnată. Dashboard-ul nu rulează din nou testele și nu verifică existența commit-ului pe GitHub.</p></section>
-<section id="evidence-panel" class="panel" hidden><div class="section-head"><h2>Detalii verificabile</h2><button id="download" class="small secondary" type="button">Exportă JSON</button></div><dl id="evidence"></dl><details><summary>Rezultat JSON complet</summary><pre id="raw"></pre></details></section>
-<p class="footnote">Dovezile salvate nu demonstrează starea actuală a rețelei. Citirile live se bazează pe Block Manager și au o limită de 256 de evenimente; un rezultat incomplet nu dovedește absența înregistrării.</p></section></div></main><footer>AVM BUILD ATTESTATION DASHBOARD · v0.1.0<span>RUST + WEBASSEMBLY · FĂRĂ TRANZACȚII</span></footer><script type="module" src="/app.js"></script></body></html>
+<section id="evidence-panel" class="panel" hidden><div class="section-head"><h2>Detalii verificabile</h2><button id="download" class="small secondary" type="button">Exportă JSON</button></div><dl id="evidence"></dl>
+<label for="include-original"><input id="include-original" type="checkbox"> Include raportul original și dovezile în pachet</label>
+<p class="hint">Pachetul conține raportul integral. Distribuie-l doar dacă vrei să dezvălui conținutul raportului.</p>
+<button id="download-bundle" class="small secondary" type="button" disabled>Exportă pachetul de dovezi</button><details><summary>Rezultat JSON complet</summary><pre id="raw"></pre></details></section>
+<p class="footnote">Dovezile salvate nu demonstrează starea actuală a rețelei. Citirile live se bazează pe Block Manager și au o limită de 256 de evenimente; un rezultat incomplet nu dovedește absența înregistrării.</p></section></div></main><footer>AVM BUILD ATTESTATION DASHBOARD · v1.21.0<span>RUST + WEBASSEMBLY · FĂRĂ TRANZACȚII</span></footer><script type="module" src="/app.js"></script></body></html>
