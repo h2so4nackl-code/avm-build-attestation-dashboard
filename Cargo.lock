@@ -20,7 +20,7 @@ version = "0.1.0"
 
 [[package]]
 name = "avm-build-attestation-dashboard"
-version = "1.21.0"
+version = "3.0.0"
 dependencies = [
  "attestation-protocol",
  "avm-shellnet-explorer",

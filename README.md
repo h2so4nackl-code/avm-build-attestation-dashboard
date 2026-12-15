@@ -1,6 +1,6 @@
 # AVM Build Attestation Dashboard
 
-A Romanian-language dashboard with a Rust / WebAssembly verification engine for AVM build attestations. Version 1.21.0 supports the `avm-build-attestation/v1` canonical claim and the Build Attestations registry deployed with AVM SDK 0.6.7.
+A Romanian-language dashboard with a Rust / WebAssembly verification engine for AVM build attestations. Version 3.0.0 supports the `avm-build-attestation/v1` canonical claim and the Build Attestations registry deployed with AVM SDK 0.6.7.
 
 ## What it checks
 
@@ -98,3 +98,19 @@ On 30 November 2026, 13 Rust tests (two canonical-protocol tests and 11 verifica
 ## Hosting
 
 `scripts/build.mjs` emits the Cloudflare Worker module at `dist/server/index.js`, embedding the HTML, CSS, JS, example and compiled Rust WASM. The Worker only serves these assets and the fixed-host read-only proxy. The configured hosted Site starts owner-private. The public GitHub repository provides source and local build instructions; that does not make the hosted Site public. For another deployment, use your own hosting identity rather than reusing the owner's `.openai/hosting.json` project ID.
+
+## Review multiple attestations offline (v3.0.0)
+
+`cargo run --locked -p avm-build-attestation-dashboard -- review-batch --trusted-signer HEX examples/demo-bundle.json`
+
+Replace HEX with a trusted public key from an independent source. For the
+historical demo only, use the public key in `examples/signer.pub`.
+Pass 1–16 native JSON inputs, each at most 4 MiB. The batch ignores the
+bundles' own trust fields and registry snapshots. It checks signatures and
+report bytes, preserves the signed build outcome, and reports files by order
+without printing names, claims, or report contents. A signed failure does
+not pass. Exit 0 means every input is a valid signed `pass`; exit 2 means at
+least one input could not pass, with a row for each input; exit 1 is usage or
+output failure. This does not re-run the build, verify registry state or
+confirm that a repository commit exists. The web and native stdin entrypoints
+are unchanged.

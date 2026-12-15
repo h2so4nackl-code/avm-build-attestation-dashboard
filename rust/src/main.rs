@@ -1,8 +1,13 @@
+mod batch;
 use std::{
     io::{Read, Write},
     process::ExitCode,
 };
 fn main() -> ExitCode {
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if !args.is_empty() {
+        return batch::run(&args);
+    }
     let mut input = Vec::new();
     if let Err(e) = std::io::stdin()
         .take(avm_build_attestation_dashboard::LIMIT as u64 + 1)
