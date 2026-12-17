@@ -1,6 +1,6 @@
 # AVM Build Attestation Dashboard
 
-A Romanian-language dashboard with a Rust / WebAssembly verification engine for AVM build attestations. Version 3.0.0 supports the `avm-build-attestation/v1` canonical claim and the Build Attestations registry deployed with AVM SDK 0.6.7.
+A Romanian-language dashboard with a Rust / WebAssembly verification engine for AVM build attestations. Version 5.0.0 supports the `avm-build-attestation/v1` canonical claim and the Build Attestations registry deployed with AVM SDK 0.6.7.
 
 ## What it checks
 
@@ -114,3 +114,7 @@ least one input could not pass, with a row for each input; exit 1 is usage or
 output failure. This does not re-run the build, verify registry state or
 confirm that a repository commit exists. The web and native stdin entrypoints
 are unchanged.
+
+### Offline review safeguards
+
+A repeated valid signed claim is reported as duplicate_signed_claim and points to its first input. It never counts as a second signed pass; a batch containing a duplicate exits with status 2. Different JSON formatting or untrusted metadata does not make a claim distinct.

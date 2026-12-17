@@ -36,5 +36,16 @@ fn batch_uses_independent_pin_and_preserves_partial_results_without_paths() {
     let bad: Value = serde_json::from_slice(&bad.stdout).unwrap();
     assert_eq!(bad["inputs"][0]["status"], "evidence_mismatch");
     assert_eq!(bad["inputs"][0]["signed_build_outcome"], Value::Null);
+    let repeat = Command::new(bin)
+        .args(["review-batch", "--trusted-signer", &pin])
+        .arg(&demo)
+        .arg(&replaced)
+        .output()
+        .unwrap();
+    assert_eq!(repeat.status.code(), Some(2));
+    let repeat: Value = serde_json::from_slice(&repeat.stdout).unwrap();
+    assert_eq!(repeat["signed_pass_count"], 1);
+    assert_eq!(repeat["inputs"][1]["status"], "duplicate_signed_claim");
+    assert_eq!(repeat["inputs"][1]["first_input"], 1);
     fs::remove_dir_all(&private).unwrap();
 }

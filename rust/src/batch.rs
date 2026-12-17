@@ -1,6 +1,8 @@
 use avm_build_attestation_dashboard::{Input, LIMIT, verify};
 use serde::Deserialize;
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::{
     ffi::OsString,
     fs::{self, File},
@@ -20,7 +22,7 @@ struct BatchEvidence {
     _untrusted_registry: Option<serde::de::IgnoredAny>,
 }
 
-fn inspect(path: &Path, pin: &str) -> Result<Value, &'static str> {
+fn inspect(path: &Path, pin: &str) -> Result<(Value, [u8; 32]), &'static str> {
     let metadata = fs::symlink_metadata(path).map_err(|_| "input_unavailable")?;
     if !metadata.is_file() || metadata.len() > LIMIT as u64 {
         return Err("not_a_regular_file_or_too_large");
@@ -35,12 +37,15 @@ fn inspect(path: &Path, pin: &str) -> Result<Value, &'static str> {
         return Err("not_a_regular_file_or_too_large");
     }
     let evidence: BatchEvidence = serde_json::from_slice(&buf).map_err(|_| "invalid_input")?;
+    let payload = hex::decode(&evidence.envelope.payload).map_err(|_| "invalid_evidence")?;
+    let claim_digest: [u8; 32] = Sha256::digest(payload).into();
     verify(&Input {
         envelope: evidence.envelope,
         trusted_signer: pin.to_owned(),
         report_base64: evidence.report_base64,
         registry: None,
     })
+    .map(|report| (report, claim_digest))
     .map_err(|_| "invalid_evidence")
 }
 
@@ -68,10 +73,19 @@ pub fn run(args: &[OsString]) -> ExitCode {
     }
     let mut rows = Vec::with_capacity(files.len());
     let mut passed = 0;
+    let mut seen = BTreeMap::new();
     for (i, path) in files.iter().enumerate() {
         let row = match inspect(Path::new(path), pin) {
-            Ok(result) => {
+            Ok((result, claim_digest)) => {
                 let valid = result["verdict"] == "local_verified_registry_incomplete";
+                if valid {
+                    if let Some(first) = seen.get(&claim_digest) {
+                        rows.push(json!({"input": i + 1, "status": "duplicate_signed_claim",
+                            "first_input": first}));
+                        continue;
+                    }
+                    seen.insert(claim_digest, i + 1);
+                }
                 let outcome = &result["claim"]["outcome"];
                 let status = if !valid {
                     "evidence_mismatch"
